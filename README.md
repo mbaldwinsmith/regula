@@ -1,62 +1,46 @@
-# Regula
+<p align="center"><img src="icon-192.png" width="92" alt="A golden shoot beneath a cloister arch"></p>
+<h1 align="center">Regula</h1>
+<p align="center"><em>The Cloister Edition · A personal rule of life</em></p>
+<p align="center">
+<img src="https://img.shields.io/badge/PWA-offline-235647" alt="Offline PWA">
+<img src="https://img.shields.io/badge/journal-on_device-815c24" alt="On-device journal">
+<img src="https://img.shields.io/badge/React-18-235647" alt="React 18">
+</p>
 
-A zero-backend Progressive Web App (PWA) for cultivating prayer, mindfulness, and self-compassion habits. The tracker runs entirely in the browser, so you can use it anywhere without managing servers or databases.
+Regula makes room for prayer in an ordinary day. Begin with a moment of stillness, return at midday, and look back over the evening. A lighter day can be as simple as one practice. You can close a prayer session without recording anything.
 
-## Features
+![Regula on desktop](review/today-1366.png)
 
-- **Guided daily check-ins** for morning, midday, and evening rhythms including consecration, stillness, examen, rosary decades, and more.
-- **Progress metrics** with quick totals for breath meditation minutes, Jesus Prayer counts, victories over temptations, and other customisable stats.
-- **Weekly anchors** to remember Mass, confession, fasting, and accountability commitments.
-- **Secure-by-default storage** that stays on-device, plus manual export/import tools for moving data between browsers.
-- **Offline-first experience** powered by a service worker so the app works even without a connection.
+[Mobile view](review/today-412.png) · [Review and release checks](review/README.md)
 
-## Quick start (GitHub Pages)
+## Find your rhythm
 
-1. Create a public repository on GitHub, e.g. `zc-tracker`.
-2. Copy these files into the **repository root**: `index.html`, `manifest.json`, `sw.js`, `app.js`, `styles.css`, `icon-192.png`, `icon-512.png`, and `.nojekyll`.
-3. Commit and push your changes.
-4. In **Settings → Pages**, set **Build and deployment** → Source to **Deploy from a branch**. Choose the `main` (or `master`) branch and the **/** (root) folder.
-5. Wait for deployment, then open your GitHub Pages URL. On mobile you can **Add to Home Screen** to install the PWA.
+- **Today** opens at the current prayer period. Choose another period or date whenever you need it. After a late finish, use the previous-day arrow before logging.
+- **Pray** offers quiet time, a hidden clock, optional chimes, the Jesus Prayer, Rosary mysteries and daily reading suggestions. External links need a connection.
+- **Journal** holds your Examen, reflections, Scripture notes, moods and tags. Search across years or save one day’s notes for spiritual direction.
+- **Rhythms** opens a calendar. Gentle mode keeps numerical comparisons out of view unless you choose them.
+- **Rule** lets you hide practices, pause a commitment, select a season of life, plan tomorrow or keep a private backup.
 
-### Updating a live deployment
+## Start and safeguard your journal
 
-Deployments are static, so simply push new commits to the published branch. The service worker will refresh caches automatically the next time the app loads.
+Open the app online once and allow installation to finish before going offline. Use the browser’s install or add-to-home-screen option if available. After a release, close existing tabs and reopen to activate the update. Reminders work while the app is active. Phones may delay chimes when locked.
+
+Records stay in this browser profile on this site. They are **unencrypted**. People with access to the profile and scripts on the same origin can access them. Clearing site data, losing the device or changing origin can leave you without your journal.
+
+Use **Rule → Export JSON** before upgrading or switching devices. Store the download privately. It includes hidden entries and settings. Import previews matching dates and keeps your existing days unless you explicitly replace them. Restore settings to bring across custom practice names. CSV is for spreadsheets only. The text export contains just one date’s reflection and Scripture notes.
 
 ## Local development
 
-1. Install dependencies (needed for Tailwind and Babel builds):
-   ```bash
-   npm install
-   ```
-2. Build the production assets:
-   ```bash
-   npm run build
-   ```
-3. Open `index.html` directly in your browser (double-click or drag into a tab).
+Use a recent Node.js LTS release. Run these commands from the repository root.
 
-> **Note:** Service workers only work on `https://` or `http://localhost`. Opening the file locally is fine for testing UI and functionality, but background sync/cache features will be limited until served from a local dev server or GitHub Pages.
+```sh
+npm ci
+npm run build
+python3 -m http.server 8080
+```
 
-When editing source files:
+Open [localhost](http://localhost:8080/). For browser tests, install Chromium with `npx playwright-core install chromium` or set `CHROMIUM` to an installed executable, then run `npm test`. Tests use temporary browser contexts and synthetic records.
 
-- Update React code in `src/app.jsx` and rebuild with `npm run build:js`.
-- Adjust Tailwind styles in `src/styles.css` and rebuild with `npm run build:css`.
-- The compiled `app.js` and `styles.css` files at the project root are what the static site uses.
+The React entry point is `src/app.jsx`. Source modules cover readings, storage, prayer, journal and settings. Edit those and `src/styles.css`, then rebuild. The build prepares the local runtime, fonts, icons, compiled JavaScript and CSS, and content-versioned service worker. Commit the generated files together. Serve the repository root over HTTPS for installation.
 
-## Data privacy
-
-All practice data lives **entirely in the browser** using `localStorage`. Use the in-app **Export (JSON/CSV)** and **Import** actions to create manual backups or transfer data to another device.
-
-## Deployment notes
-
-- Using a custom domain? Add a `CNAME` file with the domain name before pushing.
-- If you change the icons, replace both `icon-192.png` and `icon-512.png`, then update the references in `manifest.json` if sizes change.
-
-## Technology
-
-- **React** for stateful UI interactions (`src/app.jsx`).
-- **Tailwind CSS** for utility-first styling compiled to `styles.css`.
-- **Service worker & Web App Manifest** for installability and offline support.
-
-## Live app
-
-Try the production deployment here: [Regula on GitHub Pages](https://mbaldwinsmith.github.io/mindfulprayerapp/).
+Local runtime and font licences accompany their files in [assets](assets/). No third-party script, analytics service or account is required by the app.

@@ -1,12 +1,13 @@
 {
-  "name": "mindfulprayerapp",
+  "name": "regula",
   "version": "1.0.0",
   "description": "A zero-backend PWA for tracking prayer, mindfulness, and self-compassion practices.",
   "main": "sw.js",
   "scripts": {
     "build:css": "tailwindcss -i ./src/styles.css -o ./styles.css --minify",
-    "build:js": "babel src/app.jsx --out-file app.js",
-    "build": "npm run build:css && npm run build:js"
+    "build:js": "node scripts/build.cjs js",
+    "build": "npm run build:css && npm run build:js",
+    "test": "node tests/check.cjs"
   },
   "keywords": [],
   "author": "",
@@ -16,8 +17,18 @@
     "@babel/cli": "^7.28.3",
     "@babel/core": "^7.28.4",
     "@babel/preset-react": "^7.27.1",
+    "@resvg/resvg-js": "^2.6.2",
     "autoprefixer": "^10.4.21",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.1",
     "postcss": "^8.5.6",
+    "prettier": "^3.10.3",
     "tailwindcss": "^3.4.14"
+  },
+  "dependencies": {
+    "@fontsource/lora": "6.0.1",
+    "@fontsource/source-sans-3": "6.0.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
   }
 }

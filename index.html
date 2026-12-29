@@ -1,33 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Regula</title>
-  <meta name="theme-color" content="#10b981" />
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-  <link rel="apple-touch-icon" href="./icon-192.png">
-  <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" referrerpolicy="no-referrer" />
-  <!-- React + ReactDOM (UMD) -->
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js" defer></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" defer></script>
-  <meta name="color-scheme" content="light dark">
-</head>
-<body class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
-  <div id="root"></div>
-  <script>
-    window.GOOGLE_DRIVE_CLIENT_ID = "735296914973-8gckc20mbl3ldc2dsugl72om7oqao7jb.apps.googleusercontent.com";
-  </script>
-  <script src="./logoDataUri.js" defer></script>
-  <script src="./app.js" defer></script>
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch((err) => console.warn("SW registration failed", err));
-      });
-    }
-  </script>
-</body>
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#163e34" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Regula · A personal rule of life. Prayer, stillness and reflection in a local, offline journal."
+    />
+    <title>Regula · A rule of life</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" href="./assets/mark.svg" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./assets/react.js" defer></script>
+    <script src="./assets/react-dom.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div id="root">
+      <p>Opening Regula… JavaScript is needed to open your local journal.</p>
+    </div>
+  </body>
 </html>
