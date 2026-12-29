@@ -228,11 +228,7 @@ function Today({ ctx, period, setPeriod }) {
           <div className="eyebrow">Scripture seed</div>
           <h2>{seed.reference}</h2>
           <p className="reading">Reflection · {seed.focus}</p>
-          {!p.compact && (
-            <Companion href={companions.scripture}>
-              Explore Scripture in Empyreum
-            </Companion>
-          )}
+          {!p.compact && <PassageLink seed={seed} />}
           <button onClick={() => pick(date, "Journal")}>
             <Icon name="Journal" /> Write a reflection
           </button>

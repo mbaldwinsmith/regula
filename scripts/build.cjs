@@ -34,7 +34,15 @@ for (let width of [192, 512])
       .render()
       .asPng(),
   );
-const sources = ["readings", "model", "prayer", "journal", "rule", "app"]
+const sources = [
+  "passages",
+  "readings",
+  "model",
+  "prayer",
+  "journal",
+  "rule",
+  "app",
+]
   .map((name) => read("src/" + name + ".jsx"))
   .join("\n");
 fs.writeFileSync(

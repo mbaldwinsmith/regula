@@ -796,7 +796,8 @@ const CATECHISM_READINGS = [
 
 const SCRIPTURE_SEED_PLAN = SCRIPTURE_SEED_REFERENCES.map(
   (reference, index) => ({
-    reference: `${reference} (ESV)`,
+    reference,
+    empyreum: companions.scripture + passageBase + passages[reference],
     focus: SCRIPTURE_FOCUS_ROTATION[index % SCRIPTURE_FOCUS_ROTATION.length],
     url: buildBibliaUrl(reference),
   }),

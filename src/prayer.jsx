@@ -88,6 +88,13 @@ function Companion({ href, children }) {
     </a>
   );
 }
+function PassageLink({ seed }) {
+  return (
+    <Companion href={seed.empyreum}>
+      Read {seed.reference} in Empyreum (WEB British)
+    </Companion>
+  );
+}
 function Prayer({ ctx, timer }) {
   const { date, prefs: p, change, day, field, data, write } = ctx;
   const { session: s, running, ended, seconds, awake, save } = timer;
@@ -283,7 +290,7 @@ function Prayer({ ctx, timer }) {
           <section className="panel">
             <h2>Scripture seed</h2>
             <a href={seed.url} target="_blank" rel="noreferrer">
-              {seed.reference} ↗︎
+              {seed.reference} (ESV) ↗︎
             </a>
             <p>Reflection · {seed.focus}</p>
             <details>
@@ -292,9 +299,7 @@ function Prayer({ ctx, timer }) {
                 <p key={x}>{x}</p>
               ))}
             </details>
-            <Companion href={companions.scripture}>
-              Explore Scripture in Empyreum
-            </Companion>
+            <PassageLink seed={seed} />
             <Companion href={companions.psalter}>
               Pray the Kathisma Psalter
             </Companion>

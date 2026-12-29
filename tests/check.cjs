@@ -110,12 +110,43 @@ async function run() {
         angelus: "https://angelus.live/",
         consecration: "https://consecration.live/",
         psalter: "https://mbaldwinsmith.github.io/kathisma_psalter/",
-        scripture: "https://www.empyreum.live/",
+
         catechesis: "https://mbaldwinsmith.github.io/core/",
       };
       const rosary = "https://mbaldwinsmith.github.io/rosary/#s";
       await nav("Pray");
       const today = await label("Selected date").inputValue();
+      const passage = a.locator(
+        'a[href^="https://www.empyreum.live/#v1/edition:eng-webbe/"]',
+      );
+      const dailyLinks = await a.evaluate(() =>
+        Array.from({ length: 366 }, (_, i) => {
+          const seed = getScriptureSeedSuggestion(shift("2028-01-01", i));
+          return [seed.reference, seed.empyreum];
+        }),
+      );
+      for (const [ref, url] of dailyLinks) {
+        assert.match(
+          url,
+          /^https:\/\/www\.empyreum\.live\/#v1\/edition:eng-webbe\/snapshot:[a-f0-9]{64}\/(?:v\/segment:[a-f0-9]{32}|r\/segment:[a-f0-9]{32}\/segment:[a-f0-9]{32})$/,
+        );
+        assert.equal(url.includes("/r/"), ref.includes("-"));
+      }
+      assert.deepEqual(dailyLinks[365], dailyLinks[0]);
+      for (const [date, idx] of [
+        ["2028-01-01", 0],
+        ["2028-02-29", 59],
+        ["2028-12-30", 364],
+        ["2028-12-31", 365],
+      ]) {
+        await label("Selected date").fill(date);
+        assert.equal(await passage.getAttribute("href"), dailyLinks[idx][1]);
+        await nav("Daily");
+        assert.equal(await passage.getAttribute("href"), dailyLinks[idx][1]);
+        await nav("Pray");
+      }
+      await label("Selected date").fill(today);
+      console.log("Empyreum calendar and both passage links pass", width);
       for (const url of Object.values(links))
         assert.equal(
           await a

@@ -25,6 +25,8 @@ Regula makes room for prayer in an ordinary day. Begin with a moment of stillnes
 
 Join the [Angelus](https://angelus.live/), follow a [33-day consecration](https://consecration.live/) or pray the [Chanted Mysteries of the Rosary](https://mbaldwinsmith.github.io/rosary/). Regula opens the set for the date you selected.
 
+The Scripture seed in Today and Pray opens the selected passage directly in Empyreum’s WEB British edition. Pray also retains the ESV reading.
+
 For further reading, explore [Empyreum](https://www.empyreum.live/), the [Kathisma Psalter](https://mbaldwinsmith.github.io/kathisma_psalter/) and [CORE](https://mbaldwinsmith.github.io/core/). These links open in a new tab and leave your practice record unchanged.
 
 ## Start and safeguard your journal
@@ -48,5 +50,7 @@ python3 -m http.server 8080
 Open [localhost](http://localhost:8080/). For browser tests, install Chromium with `npx playwright-core install chromium` or set `CHROMIUM` to an installed executable, then run `npm test`. Tests use temporary browser contexts and synthetic records.
 
 The React entry point is `src/app.jsx`. Source modules cover readings, storage, prayer, journal and settings. Edit those and `src/styles.css`, then rebuild. The build prepares the local runtime, fonts, icons, compiled JavaScript and CSS, and content-versioned service worker. Commit the generated files together. Serve the repository root over HTTPS for installation.
+
+Empyreum links use the pinned WEB British verse index. If the edition changes, update the snapshot and index digest in `scripts/empyreum.cjs`, run `node scripts/empyreum.cjs` and rebuild. The generated map ships with Regula, so selecting a date makes no network request.
 
 Local runtime and font licences accompany their files in [assets](assets/). No third-party script, analytics service or account is required by the app.
