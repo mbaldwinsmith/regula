@@ -21,6 +21,12 @@ Regula makes room for prayer in an ordinary day. Begin with a moment of stillnes
 - **Rhythms** opens a calendar. Gentle mode keeps numerical comparisons out of view unless you choose them.
 - **Rule** lets you hide practices, pause a commitment, select a season of life, plan tomorrow or keep a private backup.
 
+## Pray with the companion apps
+
+Join the [Angelus](https://angelus.live/), follow a [33-day consecration](https://consecration.live/) or pray the [Chanted Mysteries of the Rosary](https://mbaldwinsmith.github.io/rosary/). Regula opens the set for the date you selected.
+
+For further reading, explore [Empyreum](https://www.empyreum.live/), the [Kathisma Psalter](https://mbaldwinsmith.github.io/kathisma_psalter/) and [CORE](https://mbaldwinsmith.github.io/core/). These links open in a new tab and leave your practice record unchanged.
+
 ## Start and safeguard your journal
 
 Open the app online once and allow installation to finish before going offline. Use the browser’s install or add-to-home-screen option if available. After a release, close existing tabs and reopen to activate the update. Reminders work while the app is active. Phones may delay chimes when locked.

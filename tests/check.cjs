@@ -106,6 +106,44 @@ async function run() {
         await c.close();
         continue;
       }
+      const links = {
+        angelus: "https://angelus.live/",
+        consecration: "https://consecration.live/",
+        psalter: "https://mbaldwinsmith.github.io/kathisma_psalter/",
+        scripture: "https://www.empyreum.live/",
+        catechesis: "https://mbaldwinsmith.github.io/core/",
+      };
+      const rosary = "https://mbaldwinsmith.github.io/rosary/#s";
+      await nav("Pray");
+      const today = await label("Selected date").inputValue();
+      for (const url of Object.values(links))
+        assert.equal(
+          await a
+            .locator(
+              'a[href="' + url + '"][target="_blank"][rel~="noreferrer"]',
+            )
+            .count(),
+          1,
+        );
+      for (const [day, set] of [3, 0, 2, 3, 1, 2, 0].entries()) {
+        await label("Selected date").fill("2026-03-" + (22 + day));
+        assert.equal(
+          await a.locator('a[href^="' + rosary + '"]').getAttribute("href"),
+          rosary + set,
+        );
+      }
+      await label("Selected date").fill(today);
+      await nav("Today");
+      await button("Evening").click();
+      assert.equal(await a.locator('a[href^="' + rosary + '"]').count(), 1);
+      await button("Lighter day").click();
+      assert.equal(await a.locator("a.companion").count(), 0);
+      await button("Show full day").click();
+      await nav("Rule");
+      console.log(
+        "companion destinations and seven-day Rosary rotation pass",
+        width,
+      );
       const approved = [
         ["Attention", "Where was I truly present today?"],
         ["Non-attachment", "What was I willing to release?"],

@@ -38,7 +38,14 @@ async function playChime() {
 
 const MARIAN_CONSECRATION_URL =
   "https://militiaoftheimmaculata.com/act-of-consecration-to-mary/";
-const ANGELUS_PRAYER_URL = "https://theangelusprayer.com/angelus-prayer/";
+const companions = {
+  angelus: "https://angelus.live/",
+  consecration: "https://consecration.live/",
+  psalter: "https://mbaldwinsmith.github.io/kathisma_psalter/",
+  scripture: "https://www.empyreum.live/",
+  catechesis: "https://mbaldwinsmith.github.io/core/",
+  rosary: "https://mbaldwinsmith.github.io/rosary/",
+};
 const BENEDICTUS_PRAYER_URL = "https://biblia.com/bible/esv/luke/1/68-79";
 const MAGNIFICAT_PRAYER_URL = "https://biblia.com/bible/esv/luke/1/46-55";
 const ACT_OF_CONTRITION_URL =
@@ -69,6 +76,7 @@ const ROSARY_DAY_NAMES = [
 
 const ROSARY_MYSTERIES = {
   joyful: {
+    chant: companions.rosary + "#s0",
     title: "Joyful Mysteries",
     meditation: "Rejoice in Christ's Incarnation and the quiet yes of Mary.",
     decades: [
@@ -80,6 +88,7 @@ const ROSARY_MYSTERIES = {
     ],
   },
   sorrowful: {
+    chant: companions.rosary + "#s2",
     title: "Sorrowful Mysteries",
     meditation:
       "Abide with Jesus in His Passion and offer compassion to all who suffer.",
@@ -92,6 +101,7 @@ const ROSARY_MYSTERIES = {
     ],
   },
   glorious: {
+    chant: companions.rosary + "#s3",
     title: "Glorious Mysteries",
     meditation:
       "Celebrate the victory of the Resurrection and the hope of glory.",
@@ -104,6 +114,7 @@ const ROSARY_MYSTERIES = {
     ],
   },
   luminous: {
+    chant: companions.rosary + "#s1",
     title: "Luminous Mysteries",
     meditation:
       "Contemplate Christ's public ministry shining light for the world.",

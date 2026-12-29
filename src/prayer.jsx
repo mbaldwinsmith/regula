@@ -74,6 +74,20 @@ function usePrayer(prefs) {
   }, [ended, running]);
   return { session, running, ended, seconds, awake, failed, save };
 }
+function Companion({ href, children }) {
+  return (
+    <a
+      className="companion"
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {children}
+      <span aria-hidden="true"> ↗︎</span>
+      <span className="visuallyHidden"> (opens in a new tab)</span>
+    </a>
+  );
+}
 function Prayer({ ctx, timer }) {
   const { date, prefs: p, change, day, field, data, write } = ctx;
   const { session: s, running, ended, seconds, awake, save } = timer;
@@ -257,6 +271,9 @@ function Prayer({ ctx, timer }) {
                 <li key={x}>{x}</li>
               ))}
             </ol>
+            <Companion href={mystery.chant}>
+              Chanted Rosary · {mystery.title}
+            </Companion>
             <Counter
               label="Rosary decades"
               value={day.evening.rosaryDecades}
@@ -275,9 +292,18 @@ function Prayer({ ctx, timer }) {
                 <p key={x}>{x}</p>
               ))}
             </details>
+            <Companion href={companions.scripture}>
+              Explore Scripture in Empyreum
+            </Companion>
+            <Companion href={companions.psalter}>
+              Pray the Kathisma Psalter
+            </Companion>
             <h3>Catechism · editorial reflection</h3>
             <strong>{cat.title}</strong>
             <p>{cat.summary}</p>
+            <Companion href={companions.catechesis}>
+              Explore the faith with CORE
+            </Companion>
             <small>
               Personal reading suggestions. External readings require a
               connection.
@@ -298,21 +324,16 @@ function Prayer({ ctx, timer }) {
             </button>
             <h3>Prayer links</h3>
             {Object.entries({
-              "Marian consecration": MARIAN_CONSECRATION_URL,
-              Angelus: ANGELUS_PRAYER_URL,
+              Angelus: companions.angelus,
+              "Consecration · 33-day preparation": companions.consecration,
+              "Act of Marian consecration": MARIAN_CONSECRATION_URL,
               Benedictus: BENEDICTUS_PRAYER_URL,
               Magnificat: MAGNIFICAT_PRAYER_URL,
               "Act of Contrition": ACT_OF_CONTRITION_URL,
             }).map(([name, url]) => (
-              <a
-                className="link"
-                key={name}
-                href={url}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {name} ↗︎
-              </a>
+              <Companion key={name} href={url}>
+                {name}
+              </Companion>
             ))}
           </section>
         </>

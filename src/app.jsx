@@ -159,6 +159,25 @@ function Today({ ctx, period, setPeriod }) {
             </button>
             <small>Tracking is optional.</small>
           </div>
+          {!p.compact && (
+            <div className="companions">
+              {rows.some(([k]) => k === "consecration") && (
+                <Companion href={companions.consecration}>
+                  33-day Consecration
+                </Companion>
+              )}
+              {rows.some(([k]) => k === "angelus") && (
+                <Companion href={companions.angelus}>
+                  Pray the Angelus
+                </Companion>
+              )}
+              {rows.some(([k]) => k === "rosaryDecades") && (
+                <Companion href={getRosaryMysteryForDate(date).chant}>
+                  Chanted Rosary
+                </Companion>
+              )}
+            </div>
+          )}
         </section>
         {!p.compact && metrics.length > 0 && (
           <section className="panel">
@@ -209,6 +228,11 @@ function Today({ ctx, period, setPeriod }) {
           <div className="eyebrow">Scripture seed</div>
           <h2>{seed.reference}</h2>
           <p className="reading">Reflection · {seed.focus}</p>
+          {!p.compact && (
+            <Companion href={companions.scripture}>
+              Explore Scripture in Empyreum
+            </Companion>
+          )}
           <button onClick={() => pick(date, "Journal")}>
             <Icon name="Journal" /> Write a reflection
           </button>

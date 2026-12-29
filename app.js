@@ -31,7 +31,14 @@ async function playChime() {
   } catch (error) {}
 }
 const MARIAN_CONSECRATION_URL = "https://militiaoftheimmaculata.com/act-of-consecration-to-mary/";
-const ANGELUS_PRAYER_URL = "https://theangelusprayer.com/angelus-prayer/";
+const companions = {
+  angelus: "https://angelus.live/",
+  consecration: "https://consecration.live/",
+  psalter: "https://mbaldwinsmith.github.io/kathisma_psalter/",
+  scripture: "https://www.empyreum.live/",
+  catechesis: "https://mbaldwinsmith.github.io/core/",
+  rosary: "https://mbaldwinsmith.github.io/rosary/"
+};
 const BENEDICTUS_PRAYER_URL = "https://biblia.com/bible/esv/luke/1/68-79";
 const MAGNIFICAT_PRAYER_URL = "https://biblia.com/bible/esv/luke/1/46-55";
 const ACT_OF_CONTRITION_URL = "https://www.vaticannews.va/en/prayers/act-of-contrition.html";
@@ -43,21 +50,25 @@ const GRATITUDE_PRAYER_TOOLTIP = "Give thanks to God for one person, event, or c
 const ROSARY_DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const ROSARY_MYSTERIES = {
   joyful: {
+    chant: companions.rosary + "#s0",
     title: "Joyful Mysteries",
     meditation: "Rejoice in Christ's Incarnation and the quiet yes of Mary.",
     decades: ["The Annunciation", "The Visitation", "The Nativity", "The Presentation", "Finding Jesus in the Temple"]
   },
   sorrowful: {
+    chant: companions.rosary + "#s2",
     title: "Sorrowful Mysteries",
     meditation: "Abide with Jesus in His Passion and offer compassion to all who suffer.",
     decades: ["The Agony in the Garden", "The Scourging at the Pillar", "The Crowning with Thorns", "The Carrying of the Cross", "The Crucifixion"]
   },
   glorious: {
+    chant: companions.rosary + "#s3",
     title: "Glorious Mysteries",
     meditation: "Celebrate the victory of the Resurrection and the hope of glory.",
     decades: ["The Resurrection", "The Ascension", "The Descent of the Holy Spirit", "The Assumption of Mary", "The Coronation of Mary"]
   },
   luminous: {
+    chant: companions.rosary + "#s1",
     title: "Luminous Mysteries",
     meditation: "Contemplate Christ's public ministry shining light for the world.",
     decades: ["The Baptism in the Jordan", "The Wedding at Cana", "The Proclamation of the Kingdom", "The Transfiguration", "The Institution of the Eucharist"]
@@ -967,6 +978,21 @@ function usePrayer(prefs) {
     save
   };
 }
+function Companion({
+  href,
+  children
+}) {
+  return React.createElement("a", {
+    className: "companion",
+    href: href,
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, children, React.createElement("span", {
+    "aria-hidden": "true"
+  }, " \u2197\uFE0E"), React.createElement("span", {
+    className: "visuallyHidden"
+  }, " (opens in a new tab)"));
+}
 function Prayer({
   ctx,
   timer
@@ -1114,7 +1140,9 @@ function Prayer({
     set: v => field("morning", "jesusPrayerCount", v)
   }), React.createElement("h2", null, mystery.title), React.createElement("p", null, mystery.meditation), React.createElement("ol", null, mystery.decades.map(x => React.createElement("li", {
     key: x
-  }, x))), React.createElement(Counter, {
+  }, x))), React.createElement(Companion, {
+    href: mystery.chant
+  }, "Chanted Rosary \xB7 ", mystery.title), React.createElement(Counter, {
     label: "Rosary decades",
     value: day.evening.rosaryDecades,
     set: v => field("evening", "rosaryDecades", v)
@@ -1126,25 +1154,29 @@ function Prayer({
     rel: "noreferrer"
   }, seed.reference, " \u2197\uFE0E"), React.createElement("p", null, "Reflection \xB7 ", seed.focus), React.createElement("details", null, React.createElement("summary", null, "Lectio divina"), LECTIO_PROMPTS.map(x => React.createElement("p", {
     key: x
-  }, x))), React.createElement("h3", null, "Catechism \xB7 editorial reflection"), React.createElement("strong", null, cat.title), React.createElement("p", null, cat.summary), React.createElement("small", null, "Personal reading suggestions. External readings require a connection.")), React.createElement("section", {
+  }, x))), React.createElement(Companion, {
+    href: companions.scripture
+  }, "Explore Scripture in Empyreum"), React.createElement(Companion, {
+    href: companions.psalter
+  }, "Pray the Kathisma Psalter"), React.createElement("h3", null, "Catechism \xB7 editorial reflection"), React.createElement("strong", null, cat.title), React.createElement("p", null, cat.summary), React.createElement(Companion, {
+    href: companions.catechesis
+  }, "Explore the faith with CORE"), React.createElement("small", null, "Personal reading suggestions. External readings require a connection.")), React.createElement("section", {
     className: "panel"
   }, React.createElement("h2", null, spot.title), React.createElement("p", null, spot.body), React.createElement("button", {
     onClick: () => change({
       spotlightIndex: (p.spotlightIndex + 1) % PRACTICE_SPOTLIGHTS.length
     })
   }, "Another practice"), React.createElement("h3", null, "Prayer links"), Object.entries({
-    "Marian consecration": MARIAN_CONSECRATION_URL,
-    Angelus: ANGELUS_PRAYER_URL,
+    Angelus: companions.angelus,
+    "Consecration · 33-day preparation": companions.consecration,
+    "Act of Marian consecration": MARIAN_CONSECRATION_URL,
     Benedictus: BENEDICTUS_PRAYER_URL,
     Magnificat: MAGNIFICAT_PRAYER_URL,
     "Act of Contrition": ACT_OF_CONTRITION_URL
-  }).map(([name, url]) => React.createElement("a", {
-    className: "link",
+  }).map(([name, url]) => React.createElement(Companion, {
     key: name,
-    href: url,
-    target: "_blank",
-    rel: "noreferrer"
-  }, name, " \u2197\uFE0E")))));
+    href: url
+  }, name)))));
 }
 const precepts = [{
   name: "Attention",
@@ -1891,7 +1923,15 @@ function Today({
     onClick: () => pick(date, "Pray")
   }, React.createElement(Icon, {
     name: "Pray"
-  }), " Begin prayer"), React.createElement("small", null, "Tracking is optional."))), !p.compact && metrics.length > 0 && React.createElement("section", {
+  }), " Begin prayer"), React.createElement("small", null, "Tracking is optional.")), !p.compact && React.createElement("div", {
+    className: "companions"
+  }, rows.some(([k]) => k === "consecration") && React.createElement(Companion, {
+    href: companions.consecration
+  }, "33-day Consecration"), rows.some(([k]) => k === "angelus") && React.createElement(Companion, {
+    href: companions.angelus
+  }, "Pray the Angelus"), rows.some(([k]) => k === "rosaryDecades") && React.createElement(Companion, {
+    href: getRosaryMysteryForDate(date).chant
+  }, "Chanted Rosary"))), !p.compact && metrics.length > 0 && React.createElement("section", {
     className: "panel"
   }, React.createElement("h2", null, "Personal practices"), metrics.map(m => {
     const folded = m.frequency === "Occasional" || (m.frequency === "Weekly" ? weekly : m.frequency === "Monthly" ? Object.values(data).filter(d => d.date.slice(0, 7) === date.slice(0, 7)) : []).some(d => d.customMetrics[m.id] > 0);
@@ -1922,7 +1962,9 @@ function Today({
     className: "eyebrow"
   }, "Scripture seed"), React.createElement("h2", null, seed.reference), React.createElement("p", {
     className: "reading"
-  }, "Reflection \xB7 ", seed.focus), React.createElement("button", {
+  }, "Reflection \xB7 ", seed.focus), !p.compact && React.createElement(Companion, {
+    href: companions.scripture
+  }, "Explore Scripture in Empyreum"), React.createElement("button", {
     onClick: () => pick(date, "Journal")
   }, React.createElement(Icon, {
     name: "Journal"
