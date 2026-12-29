@@ -39,15 +39,15 @@ At 412 and 1366 pixels the automated suite checked five default views with axe-c
 - Check installation and icon masking on a physical Pixel 8. Lock the screen during a timer, check elapsed time on return and listen for optional chimes. Check offline reopening after closing the installed app.
 - Check TalkBack and VoiceOver, iOS standalone mode, actual browser zoom and the soft keyboard. These remain manual checks.
 - Check any legacy records using their original dates. Historical UTC dates cannot reliably be reconstructed from date-only keys. The new app preserves them.
-- Keep publication and devotional edits separate. No merge, Pages change or repository metadata update is included.
+- The author approved publication, the seven questions and the repository details.
 
 ## Editorial review
 
-Existing Scripture suggestions, Rosary meditations and Catechism summaries remain in the reading bank. The old unverified Catechism article links and numbering are withheld from display. Paragraph-level sourcing still needs editorial verification. Streak praise is suppressed. The optional Via Felicitatis setting shows precept names only.
+Existing Scripture suggestions, Rosary meditations and Catechism summaries remain in the reading bank. The old unverified Catechism article links and numbering are withheld from display. Paragraph-level sourcing still needs editorial verification. Streak praise is suppressed. The optional Via Felicitatis setting shows a daily precept and reflection.
 
-The following proposed questions are **outside the app**, pending the author’s approval.
+The seven approved questions follow the selected local date, Sunday through Saturday.
 
-| Precept | Proposed reflection |
+| Precept | Approved reflection |
 |---|---|
 | Attention | Where was I truly present today? |
 | Non-attachment | What was I willing to release? |
@@ -57,6 +57,6 @@ The following proposed questions are **outside the app**, pending the author’s
 | Joy | Where did I encounter unexpected delight? |
 | Love | How did I give myself for another? |
 
-Suggested repository description — A gentle, offline companion for a personal rule of life, contemplative prayer and private journalling.
+Repository description — A gentle, offline companion for a personal rule of life, contemplative prayer and private journalling.
 
-Suggested topics — `prayer`, `rule-of-life`, `catholic`, `contemplation`, `examen`, `rosary`, `jesus-prayer`, `journal`, `pwa`, `offline-first`, `react`, `accessibility`.
+Topics — `prayer`, `rule-of-life`, `catholic`, `contemplation`, `examen`, `rosary`, `jesus-prayer`, `journal`, `pwa`, `offline-first`, `react`, `accessibility`.

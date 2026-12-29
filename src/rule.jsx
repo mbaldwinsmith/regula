@@ -298,7 +298,7 @@ function Rule({ ctx, reminders }) {
           set={(showGuidedPrompts) => change({ showGuidedPrompts })}
         />
         <Toggle
-          label="Via Felicitatis · daily precept"
+          label="Via Felicitatis · daily precept and reflection"
           value={p.precepts}
           set={(precepts) => change({ precepts })}
         />

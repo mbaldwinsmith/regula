@@ -1,11 +1,33 @@
+// Local Sunday through Saturday, following the original precept rotation.
 const precepts = [
-  "Attention",
-  "Non-attachment",
-  "Discipline",
-  "Humility",
-  "Hospitality",
-  "Joy",
-  "Love",
+  {
+    name: "Attention",
+    question: "Where was I truly present today?",
+  },
+  {
+    name: "Non-attachment",
+    question: "What was I willing to release?",
+  },
+  {
+    name: "Discipline",
+    question: "What small act of faithfulness did I undertake?",
+  },
+  {
+    name: "Humility",
+    question: "Where did I allow myself to receive?",
+  },
+  {
+    name: "Hospitality",
+    question: "Whom did I make room for?",
+  },
+  {
+    name: "Joy",
+    question: "Where did I encounter unexpected delight?",
+  },
+  {
+    name: "Love",
+    question: "How did I give myself for another?",
+  },
 ];
 function visibleEntry(d, p) {
   return isEntry(p.sensitive ? d : { ...d, temptations: {} });
@@ -18,6 +40,7 @@ function Journal({ ctx }) {
   const [prompt, next] = useState(0);
   const [anniversary, only] = useState(false);
   const tags = day.contextTags;
+  const precept = precepts[local(date).getDay()];
   function toggle(t) {
     if (t)
       patch({
@@ -41,13 +64,26 @@ function Journal({ ctx }) {
     <div className="columns">
       <section className="panel">
         <h2>Reflection</h2>
-        {p.precepts && (
-          <p>Via Felicitatis · {precepts[local(date).getDay()]}</p>
+        {p.precepts && (!p.showGuidedPrompts || prompt === 0) && (
+          <div aria-live="polite">
+            <p className="eyebrow">Via Felicitatis · {precept.name}</p>
+            <p className="reading">{precept.question}</p>
+          </div>
         )}
         {p.showGuidedPrompts && (
           <>
-            <p className="reading">{JOURNAL_PROMPTS[prompt]}</p>
-            <button onClick={() => next((prompt + 1) % JOURNAL_PROMPTS.length)}>
+            {p.precepts && prompt === 0 ? null : (
+              <p className="reading">
+                {JOURNAL_PROMPTS[p.precepts ? prompt - 1 : prompt]}
+              </p>
+            )}
+            <button
+              onClick={() =>
+                next(
+                  (prompt + 1) % (JOURNAL_PROMPTS.length + Number(p.precepts)),
+                )
+              }
+            >
               Another prompt
             </button>
             <details>

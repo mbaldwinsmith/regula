@@ -106,6 +106,32 @@ async function run() {
         await c.close();
         continue;
       }
+      const approved = [
+        ["Attention", "Where was I truly present today?"],
+        ["Non-attachment", "What was I willing to release?"],
+        ["Discipline", "What small act of faithfulness did I undertake?"],
+        ["Humility", "Where did I allow myself to receive?"],
+        ["Hospitality", "Whom did I make room for?"],
+        ["Joy", "Where did I encounter unexpected delight?"],
+        ["Love", "How did I give myself for another?"],
+      ];
+      await a.getByLabel(/Via Felicitatis/).check();
+      await nav("Journal");
+      const original = await label("Selected date").inputValue();
+      for (const [i, [name, question]] of approved.entries()) {
+        await label("Selected date").fill("2026-03-" + (22 + i));
+        await a
+          .getByText("Via Felicitatis · " + name, { exact: true })
+          .waitFor();
+        await a.getByText(question, { exact: true }).waitFor();
+        await button("Another prompt").click();
+      }
+      await label("Selected date").fill(original);
+      await nav("Rule");
+      await a.getByLabel(/Via Felicitatis/).uncheck();
+      await nav("Journal");
+      assert.equal(await a.getByText(/Via Felicitatis/).count(), 0);
+      console.log("seven reflections and opt-out pass", width);
       await nav("Today");
       await button("Morning").click();
       await label("Morning consecration").check();

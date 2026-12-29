@@ -1,4 +1,4 @@
-const release="dcb0162903b9036c28", files=["index.html","manifest.json","app.js","styles.css","icon-192.png","icon-512.png","assets/cloister.svg","assets/lora-500.woff2","assets/mark.svg","assets/react-dom.js","assets/react.js","assets/source-sans-3-400.woff2","assets/source-sans-3-600.woff2"];
+const release="729799da3d2926d2f4", files=["index.html","manifest.json","app.js","styles.css","icon-192.png","icon-512.png","assets/cloister.svg","assets/lora-500.woff2","assets/mark.svg","assets/react-dom.js","assets/react.js","assets/source-sans-3-400.woff2","assets/source-sans-3-600.woff2"];
 const scope = self.registration.scope;
 const prefix = "regula:" + scope + ":";
 const cacheName = prefix + release;

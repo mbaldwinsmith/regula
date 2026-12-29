@@ -1146,7 +1146,28 @@ function Prayer({
     rel: "noreferrer"
   }, name, " \u2197\uFE0E")))));
 }
-const precepts = ["Attention", "Non-attachment", "Discipline", "Humility", "Hospitality", "Joy", "Love"];
+const precepts = [{
+  name: "Attention",
+  question: "Where was I truly present today?"
+}, {
+  name: "Non-attachment",
+  question: "What was I willing to release?"
+}, {
+  name: "Discipline",
+  question: "What small act of faithfulness did I undertake?"
+}, {
+  name: "Humility",
+  question: "Where did I allow myself to receive?"
+}, {
+  name: "Hospitality",
+  question: "Whom did I make room for?"
+}, {
+  name: "Joy",
+  question: "Where did I encounter unexpected delight?"
+}, {
+  name: "Love",
+  question: "How did I give myself for another?"
+}];
 function visibleEntry(d, p) {
   return isEntry(p.sensitive ? d : {
     ...d,
@@ -1171,6 +1192,7 @@ function Journal({
   const [prompt, next] = useState(0);
   const [anniversary, only] = useState(false);
   const tags = day.contextTags;
+  const precept = precepts[local(date).getDay()];
   function toggle(t) {
     if (t) patch({
       contextTags: tags.includes(t) ? tags.filter(x => x !== t) : [...tags, t]
@@ -1181,10 +1203,16 @@ function Journal({
     className: "columns"
   }, React.createElement("section", {
     className: "panel"
-  }, React.createElement("h2", null, "Reflection"), p.precepts && React.createElement("p", null, "Via Felicitatis \xB7 ", precepts[local(date).getDay()]), p.showGuidedPrompts && React.createElement(React.Fragment, null, React.createElement("p", {
+  }, React.createElement("h2", null, "Reflection"), p.precepts && (!p.showGuidedPrompts || prompt === 0) && React.createElement("div", {
+    "aria-live": "polite"
+  }, React.createElement("p", {
+    className: "eyebrow"
+  }, "Via Felicitatis \xB7 ", precept.name), React.createElement("p", {
     className: "reading"
-  }, JOURNAL_PROMPTS[prompt]), React.createElement("button", {
-    onClick: () => next((prompt + 1) % JOURNAL_PROMPTS.length)
+  }, precept.question)), p.showGuidedPrompts && React.createElement(React.Fragment, null, p.precepts && prompt === 0 ? null : React.createElement("p", {
+    className: "reading"
+  }, JOURNAL_PROMPTS[p.precepts ? prompt - 1 : prompt]), React.createElement("button", {
+    onClick: () => next((prompt + 1) % (JOURNAL_PROMPTS.length + Number(p.precepts)))
   }, "Another prompt"), React.createElement("details", null, React.createElement("summary", null, "Examen"), EXAMEN_PROMPTS.map(t => React.createElement("p", {
     key: t
   }, t)))), React.createElement("label", null, "Journal entry", React.createElement("textarea", {
@@ -1628,7 +1656,7 @@ function Rule({
       showGuidedPrompts
     })
   }), React.createElement(Toggle, {
-    label: "Via Felicitatis \xB7 daily precept",
+    label: "Via Felicitatis \xB7 daily precept and reflection",
     value: p.precepts,
     set: precepts => change({
       precepts
@@ -2081,6 +2109,7 @@ function App({
     ctx,
     timer
   }) : page === "Journal" ? React.createElement(Journal, {
+    key: date,
     ctx: ctx
   }) : page === "Rule" ? React.createElement(Rule, {
     ctx,

@@ -17,7 +17,7 @@ Regula makes room for prayer in an ordinary day. Begin with a moment of stillnes
 
 - **Today** opens at the current prayer period. Choose another period or date whenever you need it. After a late finish, use the previous-day arrow before logging.
 - **Pray** offers quiet time, a hidden clock, optional chimes, the Jesus Prayer, Rosary mysteries and daily reading suggestions. External links need a connection.
-- **Journal** holds your Examen, reflections, Scripture notes, moods and tags. Search across years or save one day’s notes for spiritual direction.
+- **Journal** holds your Examen, reflections, Scripture notes, moods and tags. Turn on **Via Felicitatis** in Rule for a reflection on each day’s precept, from Attention on Sunday to Love on Saturday. Search across years or save one day’s notes for spiritual direction.
 - **Rhythms** opens a calendar. Gentle mode keeps numerical comparisons out of view unless you choose them.
 - **Rule** lets you hide practices, pause a commitment, select a season of life, plan tomorrow or keep a private backup.
 

@@ -407,7 +407,7 @@ function App({ start }) {
         ) : page === "Pray" ? (
           <Prayer {...{ ctx, timer }} />
         ) : page === "Journal" ? (
-          <Journal ctx={ctx} />
+          <Journal key={date} ctx={ctx} />
         ) : page === "Rule" ? (
           <Rule {...{ ctx, reminders }} />
         ) : (
